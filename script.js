@@ -344,3 +344,9 @@ document.querySelector("#new-quote").addEventListener("click", loadQuote);
 applyTheme();
 renderTasks();
 loadQuote();
+taskList.addEventListener("dblclick", event => {
+  if (event.target.classList.contains("task-text")) {
+    const item = event.target.closest(".task-item");
+    startEditing(item, Number(item.dataset.id));
+  }
+});
