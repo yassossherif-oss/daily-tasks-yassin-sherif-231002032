@@ -40,3 +40,6 @@ The quote feature uses `fetch("quotes.json")`, so use Live Server rather than op
 20. Responsive layout and accessible button labels / keyboard focus
 
 All 20 Tasks have been completed and demonstrated in the video
+
+## Demo Video
+https://drive.google.com/file/d/1lV0kflJ_9Fj1tkSuVRFn5DqUwL9dgc69/view?usp=sharing
