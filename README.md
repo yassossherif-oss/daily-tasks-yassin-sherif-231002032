@@ -1,4 +1,4 @@
-# Daily Tasks — Web Programming Project
+# Daily Tasks — Web Programming Project (yassin sherif 231002032)
 
 **Scenario C: Task Manager (To-Do App)**  
 Built using HTML5, CSS3 and vanilla JavaScript. No frameworks or external libraries are used.
@@ -39,5 +39,4 @@ The quote feature uses `fetch("quotes.json")`, so use Live Server rather than op
 19. Dark / light theme saved in localStorage
 20. Responsive layout and accessible button labels / keyboard focus
 
-## Notes
-Tasks and theme are stored in this browser's localStorage. They will remain after a refresh in the same browser, but they are not synced to another device.
+All 20 Tasks have been completed and demonstrated in the video
