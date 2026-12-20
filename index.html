@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple task manager built with HTML, CSS and vanilla JavaScript.">
+  <title>Daily Tasks | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daily Tasks home">
+        <span class="brand-mark">✓</span>
+        <span>daily<span class="brand-light">tasks</span></span>
+      </a>
+      <div class="top-actions">
+        <span id="live-clock" class="clock" aria-live="off">--:--:--</span>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch colour theme" title="Switch theme">☾</button>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow" id="today-label">YOUR DAY, YOUR PLAN</p>
+        <h1 id="greeting">Good morning.</h1>
+        <p class="subheading">A little progress every day adds up.</p>
+      </div>
+      <div class="date-chip" id="today-date">Today</div>
+    </section>
+
+    <section class="quote-card" aria-label="Daily motivation">
+      <div class="quote-icon">“</div>
+      <div>
+        <p id="quote-text">Small steps lead to big changes.</p>
+        <span id="quote-author">A daily reminder</span>
+      </div>
+      <button id="new-quote" class="text-button" type="button">New quote ↻</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Task overview">
+      <article class="stat-card">
+        <span class="stat-label">Tasks left</span>
+        <strong id="tasks-left" class="stat-number">0</strong>
+        <span class="stat-note">Still to do</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong id="completed-count" class="stat-number">0</strong>
+        <span class="stat-note">Good work</span>
+      </article>
+      <article class="stat-card progress-card">
+        <div class="progress-heading"><span class="stat-label">Daily progress</span><strong id="progress-label">0%</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Task completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span class="stat-note">Keep going at your pace</span>
+      </article>
+    </section>
+
+    <section class="task-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STAY ON TRACK</p>
+          <h2>My tasks <span id="total-count" class="count-pill">0</span></h2>
+        </div>
+        <button id="clear-completed" class="subtle-button" type="button" disabled>Clear completed</button>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">Task description</label>
+        <input id="task-input" type="text" maxlength="100" placeholder="What do you need to get done?" autocomplete="off" required>
+        <select id="priority-input" aria-label="Task priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input id="date-input" type="date" aria-label="Due date">
+        <button class="add-button" type="submit">+ Add task</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="Filter tasks">
+          <button class="filter-button active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="active">Active</button>
+          <button class="filter-button" type="button" data-filter="done">Completed</button>
+        </div>
+        <div class="search-sort">
+          <label class="sr-only" for="search-input">Search tasks</label>
+          <input id="search-input" type="search" placeholder="Search tasks...">
+          <label class="sr-only" for="sort-select">Sort tasks</label>
+          <select id="sort-select">
+            <option value="manual">Manual order</option>
+            <option value="created">Newest</option>
+            <option value="name">Name</option>
+            <option value="date">Due date</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Your tasks"></ul>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">✦</div>
+        <strong>No tasks here yet</strong>
+        <p>Add a task above and it will show up here.</p>
+      </div>
+
+      <div class="panel-footer">
+        <span id="task-summary">0 tasks in your list</span>
+        <span class="drag-hint">Tip: drag a task to change its order</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Made to keep things simple.</span>
+      <span>Daily Tasks · Vanilla JavaScript</span>
+    </footer>
+  </main>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
